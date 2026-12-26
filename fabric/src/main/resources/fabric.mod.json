@@ -18,6 +18,9 @@
   "entrypoints": {
     "main": [
       "net.obe107.netherite_plated_elytra.NetheritePlatedElytra"
+    ],
+    "client": [
+      "net.obe107.netherite_plated_elytra.NetheritePlatedElytraClient"
     ]
   },
   "mixins": [
