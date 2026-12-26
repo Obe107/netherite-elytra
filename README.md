@@ -1,47 +1,39 @@
-Netherite Plated Elytra is a Minecraft mod that adds a new upgraded version of the standard Elytra with netherite-level durability, fire resistance, and armor.
-The mod is lightweight, compatible with multiple loaders (Fabric / NeoForge), and designed to integrate seamlessly with existing modpacks.
+# Netherite Plated Elytra
 
-### 🔥 Features
+Upgrades the vanilla Elytra with Netherite plating for fire immunity, +4 armor, and double durability.
 
-🦅 New Item: Netherite Plated Elytra:
+[![Modrinth](https://img.shields.io/badge/Modrinth-1bd96a?style=for-the-badge&logo=modrinth&logoColor=white)](https://modrinth.com/mod/netherite-plated-elytra)
+[![CurseForge](https://img.shields.io/badge/CurseForge-f16436?style=for-the-badge&logo=curseforge&logoColor=white)](https://www.curseforge.com/minecraft/mc-mods/netherite-plated-elytra)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Obe107/netherite-elytra)
+[![Discord](https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/invite/pw8BsjsXfK)
 
-- 🔥 Won’t burn in lava or fire
+## Features
 
-- 🛡️ Provides +4 Armor
+### New Items
+**Netherite Plated Elytra**
+- Won't burn in fire or lava
+- Provides +4 Armor
+- Double durability (864)
+- Repaired with Phantom Membranes
 
-- ⛏️ Double Durability (864)
-
-🛠️ How to Obtain: 
-
-Crafted in a Smithing Table using:
-
-- Netherite Upgrade Smithing Tamplate 
+### New Recipes
+**Smithing Table**
+- Netherite Upgrade Smithing Template
 - Elytra
 - Netherite Ingot
 
-### 📦 Compatibility
-- [Elytra Trims](https://www.curseforge.com/minecraft/mc-mods/elytra-trims)
-- [Enderscape](https://www.curseforge.com/minecraft/mc-mods/enderscape)
-- [Elytra Physics](https://www.curseforge.com/minecraft/mc-mods/elytra-physics) (Add "net.obe107.netherite_plated_elytra.NetheritePlatedElytraLayer" to the inject_layers list in the mods config)
+### New Advancements
+**Heavy Metal Wings**
+- Obtain a Netherite Plated Elytra
 
-### 🔽 Download
-CurseForge Link: https://www.curseforge.com/minecraft/mc-mods/netherite-plated-elytra
+## Compatibility
+- [Elytra Trims](https://modrinth.com/mod/elytra-trims) by [KikuGie](https://modrinth.com/user/KikuGie)
+- [Elytra Physics](https://modrinth.com/mod/elytra-physics) by [OhHeyItsJosh](https://modrinth.com/user/OhHeyItsJosh)
 
-CurseForge Profile: https://www.curseforge.com/members/obelia/projects
+## FAQ
 
-### ❓ Future improvements
+**Can you port this to another Minecraft version or modloader?**  
+Join the [Discord](https://discord.com/invite/pw8BsjsXfK) to request versions or report bugs.
 
-- Support for newer Minecraft Versions
-- Compatibility with other similar mods
-
-### 📷 Screenshots
-![Screenshot](https://github.com/user-attachments/assets/996537d4-0a7d-4faf-b959-59347de04b41)
-
-## 🛠️ Technologies Used
-- Java  
-- Gradle (Multiloader Template)  
-- IntelliJ IDEA  
-- Minecraft NeoForge / Fabric APIs  
-- Git & GitHub  
-- JSON (config files)  
-
+**Can I use this in my modpack?**  
+Yes, feel free to include it in any modpack.
