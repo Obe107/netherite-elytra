@@ -9,6 +9,7 @@ version = "${version}"
 displayName = "${mod_name}"
 displayURL = "https://www.curseforge.com/minecraft/mc-mods/netherite-plated-elytra"
 logoFile = "${mod_id}.png"
+logoBlur = false
 authors = "${mod_author}"
 description = '''${description}'''
 
