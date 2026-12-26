@@ -1,9 +1,10 @@
 package net.obe107.netherite_plated_elytra;
 
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
-import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
+import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.network.chat.Component;
 import net.obe107.netherite_plated_elytra.item.ModItems;
 
 public class NetheritePlatedElytra implements ModInitializer {
@@ -13,10 +14,11 @@ public class NetheritePlatedElytra implements ModInitializer {
 
         if (FabricLoader.getInstance().isModLoaded("elytratrims")) {
             FabricLoader.getInstance().getModContainer(Constants.MOD_ID).ifPresent(modContainer ->
-                    ResourceManagerHelper.registerBuiltinResourcePack(
+                    ResourceLoader.registerBuiltinPack(
                             Constants.id("elytratrims_compat"),
                             modContainer,
-                            ResourcePackActivationType.ALWAYS_ENABLED
+                            Component.literal("Netherite Plated Elytra - Elytra Trims Compat"),
+                            PackActivationType.ALWAYS_ENABLED
                     )
             );
         }
