@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:nether/root",
+  "parent": "minecraft:nether/obtain_ancient_debris",
   "display": {
     "icon": {
       "id": "netherite_plated_elytra:netherite_elytra"
@@ -30,6 +30,6 @@
     }
   },
   "rewards": {
-    "experience": 400
+    "experience": 100
   }
 }

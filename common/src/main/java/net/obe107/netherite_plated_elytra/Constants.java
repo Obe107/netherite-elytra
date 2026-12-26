@@ -1,11 +1,18 @@
 package net.obe107.netherite_plated_elytra;
 
+import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class Constants {
+public final class Constants {
+    public static final String MOD_ID = "netherite_plated_elytra";
+    public static final String MOD_NAME = "Netherite Plated Elytra";
+    public static final Logger LOG = LoggerFactory.getLogger(MOD_NAME);
 
-	public static final String MOD_ID = "netherite_plated_elytra";
-	public static final String MOD_NAME = "Netherite Plated Elytra";
-	public static final Logger LOG = LoggerFactory.getLogger(MOD_NAME);
+    private Constants() {
+    }
+
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
+    }
 }
