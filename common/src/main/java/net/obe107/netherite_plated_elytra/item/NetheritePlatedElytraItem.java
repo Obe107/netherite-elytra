@@ -1,22 +1,31 @@
 package net.obe107.netherite_plated_elytra.item;
 
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.EquipmentSlotGroup;
+import com.google.common.collect.ImmutableMultimap;
+import com.google.common.collect.Multimap;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ElytraItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
-import net.obe107.netherite_plated_elytra.Constants;
+
+import java.util.UUID;
 
 public class NetheritePlatedElytraItem extends ElytraItem {
     public static final String ITEM_NAME = "netherite_elytra";
-    public static final ResourceLocation ARMOR_MODIFIER_ID = Constants.id("netherite_elytra_armor");
+    private static final UUID ARMOR_MODIFIER_UUID = UUID.fromString("9F3D476D-C118-4544-8365-64846904B48E");
+
+    private final Multimap<Attribute, AttributeModifier> defaultModifiers;
 
     public NetheritePlatedElytraItem(Properties properties) {
         super(properties);
+        ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
+        builder.put(
+                Attributes.ARMOR,
+                new AttributeModifier(ARMOR_MODIFIER_UUID, "Armor modifier", 4.0, AttributeModifier.Operation.ADDITION)
+        );
+        this.defaultModifiers = builder.build();
     }
 
     public static Item.Properties createProperties() {
@@ -24,12 +33,11 @@ public class NetheritePlatedElytraItem extends ElytraItem {
                 .durability(864)
                 .stacksTo(1)
                 .fireResistant()
-                .rarity(Rarity.EPIC)
-                .component(DataComponents.ATTRIBUTE_MODIFIERS,
-                        ItemAttributeModifiers.builder()
-                                .add(Attributes.ARMOR,
-                                        new AttributeModifier(ARMOR_MODIFIER_ID, 4.0, AttributeModifier.Operation.ADD_VALUE),
-                                        EquipmentSlotGroup.CHEST)
-                                .build());
+                .rarity(Rarity.EPIC);
+    }
+
+    @Override
+    public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot slot) {
+        return slot == EquipmentSlot.CHEST ? this.defaultModifiers : super.getDefaultAttributeModifiers(slot);
     }
 }

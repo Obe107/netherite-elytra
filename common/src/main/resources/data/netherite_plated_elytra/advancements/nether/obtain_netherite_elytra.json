@@ -2,7 +2,7 @@
   "parent": "minecraft:nether/obtain_ancient_debris",
   "display": {
     "icon": {
-      "id": "netherite_plated_elytra:netherite_elytra"
+      "item": "netherite_plated_elytra:netherite_elytra"
     },
     "title": {
       "translate": "advancement.netherite_plated_elytra.get_netherite_elytra.title"

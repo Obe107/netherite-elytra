@@ -68,8 +68,8 @@ public class NetheritePlatedElytraLayer<T extends LivingEntity, M extends Entity
 
         if (shouldRenderBaseLayer(itemStack)) {
             VertexConsumer vertexConsumer = ItemRenderer.getArmorFoilBuffer(
-                    buffer, RenderType.armorCutoutNoCull(WINGS_LOCATION), itemStack.hasFoil());
-            this.elytraModel.renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY);
+                    buffer, RenderType.armorCutoutNoCull(WINGS_LOCATION), false, itemStack.hasFoil());
+            this.elytraModel.renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
         }
 
         renderElytraTrimsFeatures(poseStack, buffer, livingEntity, itemStack, packedLight);

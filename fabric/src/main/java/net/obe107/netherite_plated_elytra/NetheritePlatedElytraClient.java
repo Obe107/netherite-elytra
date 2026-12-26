@@ -15,7 +15,7 @@ public class NetheritePlatedElytraClient implements ClientModInitializer {
     public void onInitializeClient() {
         ItemProperties.register(
                 ModItems.NETHERITE_ELYTRA,
-                ResourceLocation.withDefaultNamespace("broken"),
+                new ResourceLocation("broken"),
                 (stack, level, entity, seed) -> ElytraItem.isFlyEnabled(stack) ? 0.0F : 1.0F
         );
 
