@@ -15,8 +15,10 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ElytraItem;
 import net.minecraft.world.item.ItemStack;
 import net.obe107.netherite_plated_elytra.Constants;
+import net.obe107.netherite_plated_elytra.config.ModConfig;
 import net.obe107.netherite_plated_elytra.item.NetheritePlatedElytraItem;
 
 import java.lang.reflect.Method;
@@ -61,23 +63,62 @@ public class NetheritePlatedElytraLayer<T extends LivingEntity, M extends Entity
             return;
         }
 
+        renderWings(this.elytraModel, this.getParentModel(), poseStack, buffer, packedLight, livingEntity, itemStack,
+                limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+    }
+
+    public static <T extends LivingEntity> void renderAccessoryWings(
+            ElytraModel<T> elytraModel,
+            EntityModel<T> parentModel,
+            PoseStack poseStack,
+            MultiBufferSource buffer,
+            int packedLight,
+            T livingEntity,
+            ItemStack itemStack,
+            float limbSwing,
+            float limbSwingAmount,
+            float ageInTicks,
+            float netHeadYaw,
+            float headPitch
+    ) {
+        if (livingEntity.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof ElytraItem) {
+            return;
+        }
+        renderWings(elytraModel, parentModel, poseStack, buffer, packedLight, livingEntity, itemStack,
+                limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+    }
+
+    private static <T extends LivingEntity> void renderWings(
+            ElytraModel<T> elytraModel,
+            EntityModel<T> parentModel,
+            PoseStack poseStack,
+            MultiBufferSource buffer,
+            int packedLight,
+            T livingEntity,
+            ItemStack itemStack,
+            float limbSwing,
+            float limbSwingAmount,
+            float ageInTicks,
+            float netHeadYaw,
+            float headPitch
+    ) {
         poseStack.pushPose();
         poseStack.translate(0.0F, 0.0F, 0.125F);
-        this.getParentModel().copyPropertiesTo(this.elytraModel);
-        this.elytraModel.setupAnim(livingEntity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+        parentModel.copyPropertiesTo(elytraModel);
+        elytraModel.setupAnim(livingEntity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
 
         if (shouldRenderBaseLayer(itemStack)) {
             VertexConsumer vertexConsumer = ItemRenderer.getArmorFoilBuffer(
                     buffer, RenderType.armorCutoutNoCull(WINGS_LOCATION), false, itemStack.hasFoil());
-            this.elytraModel.renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+            elytraModel.renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
         }
 
-        renderElytraTrimsFeatures(poseStack, buffer, livingEntity, itemStack, packedLight);
+        renderElytraTrimsFeatures(elytraModel, poseStack, buffer, livingEntity, itemStack, packedLight);
         poseStack.popPose();
     }
 
     private static boolean shouldRenderBaseLayer(ItemStack stack) {
-        if (shouldRenderBase == null) {
+        if (!ModConfig.get().enableElytraTrimsCompat || shouldRenderBase == null) {
             return true;
         }
         try {
@@ -87,13 +128,22 @@ public class NetheritePlatedElytraLayer<T extends LivingEntity, M extends Entity
         }
     }
 
-    private void renderElytraTrimsFeatures(PoseStack poseStack, MultiBufferSource buffer,
-                                           T entity, ItemStack stack, int packedLight) {
+    private static <T extends LivingEntity> void renderElytraTrimsFeatures(
+            ElytraModel<T> elytraModel,
+            PoseStack poseStack,
+            MultiBufferSource buffer,
+            T entity,
+            ItemStack stack,
+            int packedLight
+    ) {
+        if (!ModConfig.get().enableElytraTrimsCompat) {
+            return;
+        }
         try {
             if (renderFeatures11 != null) {
-                renderFeatures11.invoke(null, this.elytraModel, poseStack, buffer, entity, stack, WINGS_LOCATION, packedLight, 1.0F, 1.0F, 1.0F, 1.0F);
+                renderFeatures11.invoke(null, elytraModel, poseStack, buffer, entity, stack, WINGS_LOCATION, packedLight, 1.0F, 1.0F, 1.0F, 1.0F);
             } else if (renderFeatures10 != null) {
-                renderFeatures10.invoke(null, this.elytraModel, poseStack, buffer, entity, stack, packedLight, 1.0F, 1.0F, 1.0F, 1.0F);
+                renderFeatures10.invoke(null, elytraModel, poseStack, buffer, entity, stack, packedLight, 1.0F, 1.0F, 1.0F, 1.0F);
             }
         } catch (ReflectiveOperationException e) {
             Constants.LOG.debug("Failed to render Elytra Trims features", e);

@@ -9,9 +9,12 @@ import net.minecraft.world.item.ElytraItem;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.obe107.netherite_plated_elytra.client.NetheritePlatedElytraLayer;
+import net.obe107.netherite_plated_elytra.compat.CuriosClientCompat;
+import net.obe107.netherite_plated_elytra.config.ModConfig;
 import net.obe107.netherite_plated_elytra.item.ModItems;
 
 @Mod.EventBusSubscriber(modid = Constants.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -21,11 +24,17 @@ public final class NetheritePlatedElytraClient {
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> ItemProperties.register(
-                ModItems.NETHERITE_ELYTRA.get(),
-                new ResourceLocation("broken"),
-                (stack, level, entity, seed) -> ElytraItem.isFlyEnabled(stack) ? 0.0F : 1.0F
-        ));
+        event.enqueueWork(() -> {
+            ItemProperties.register(
+                    ModItems.NETHERITE_ELYTRA.get(),
+                    new ResourceLocation("broken"),
+                    (stack, level, entity, seed) -> ElytraItem.isFlyEnabled(stack) ? 0.0F : 1.0F
+            );
+
+            if (ModConfig.get().enableCuriosTrinketsCompat && ModList.get().isLoaded("curios")) {
+                CuriosClientCompat.init();
+            }
+        });
     }
 
     @SubscribeEvent

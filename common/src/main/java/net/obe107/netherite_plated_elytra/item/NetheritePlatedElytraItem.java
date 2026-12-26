@@ -9,6 +9,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ElytraItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
+import net.obe107.netherite_plated_elytra.config.ModConfig;
 
 import java.util.UUID;
 
@@ -20,12 +21,17 @@ public class NetheritePlatedElytraItem extends ElytraItem {
 
     public NetheritePlatedElytraItem(Properties properties) {
         super(properties);
-        ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
-        builder.put(
-                Attributes.ARMOR,
-                new AttributeModifier(ARMOR_MODIFIER_UUID, "Armor modifier", 4.0, AttributeModifier.Operation.ADDITION)
-        );
-        this.defaultModifiers = builder.build();
+        double armor = ModConfig.get().armor;
+        if (armor > 0.0) {
+            ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
+            builder.put(
+                    Attributes.ARMOR,
+                    new AttributeModifier(ARMOR_MODIFIER_UUID, "Armor modifier", armor, AttributeModifier.Operation.ADDITION)
+            );
+            this.defaultModifiers = builder.build();
+        } else {
+            this.defaultModifiers = ImmutableMultimap.of();
+        }
     }
 
     public static Item.Properties createProperties() {
