@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.obe107.netherite_plated_elytra.neoforge.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "MixinLivingEntity",
+    "MixinPlayer"
+  ],
+  "client": [
+    "MixinLocalPlayer"
+  ],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -10,6 +10,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.obe107.netherite_plated_elytra.Constants;
+import net.obe107.netherite_plated_elytra.config.ModConfig;
 
 public class NetheritePlatedElytraItem extends ElytraItem {
     public static final String ITEM_NAME = "netherite_elytra";
@@ -20,16 +21,22 @@ public class NetheritePlatedElytraItem extends ElytraItem {
     }
 
     public static Item.Properties createProperties() {
-        return new Item.Properties()
+        Item.Properties properties = new Item.Properties()
                 .durability(864)
                 .stacksTo(1)
                 .fireResistant()
-                .rarity(Rarity.EPIC)
-                .component(DataComponents.ATTRIBUTE_MODIFIERS,
-                        ItemAttributeModifiers.builder()
-                                .add(Attributes.ARMOR,
-                                        new AttributeModifier(ARMOR_MODIFIER_ID, 4.0, AttributeModifier.Operation.ADD_VALUE),
-                                        EquipmentSlotGroup.CHEST)
-                                .build());
+                .rarity(Rarity.EPIC);
+
+        double armor = ModConfig.get().armor;
+        if (armor > 0.0) {
+            properties.component(DataComponents.ATTRIBUTE_MODIFIERS,
+                    ItemAttributeModifiers.builder()
+                            .add(Attributes.ARMOR,
+                                    new AttributeModifier(ARMOR_MODIFIER_ID, armor, AttributeModifier.Operation.ADD_VALUE),
+                                    EquipmentSlotGroup.CHEST)
+                            .build());
+        }
+
+        return properties;
     }
 }
