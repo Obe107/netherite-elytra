@@ -1,11 +1,11 @@
-# Netherite Plated Elytra
+<h1 style="text-align:center;">Netherite Plated Elytra</h1>
 
-Upgrades the vanilla Elytra with Netherite plating for fire immunity, +4 armor, and double durability.
+<p style="text-align:center;">Upgrades the vanilla Elytra with Netherite plating for fire immunity, +4 armor, and double durability.</p>
 
-[![Modrinth](https://img.shields.io/badge/Modrinth-1bd96a?style=for-the-badge&logo=modrinth&logoColor=white)](https://modrinth.com/mod/netherite-plated-elytra)
+<p style="text-align:center;">[![Modrinth](https://img.shields.io/badge/Modrinth-1bd96a?style=for-the-badge&logo=modrinth&logoColor=white)](https://modrinth.com/mod/netherite-plated-elytra)
 [![CurseForge](https://img.shields.io/badge/CurseForge-f16436?style=for-the-badge&logo=curseforge&logoColor=white)](https://www.curseforge.com/minecraft/mc-mods/netherite-plated-elytra)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Obe107/netherite-elytra)
-[![Discord](https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/invite/pw8BsjsXfK)
+[![Discord](https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/invite/pw8BsjsXfK)</p>
 
 ## Features
 
@@ -32,8 +32,8 @@ Upgrades the vanilla Elytra with Netherite plating for fire immunity, +4 armor, 
 
 ## FAQ
 
-**Can you port this to another Minecraft version or modloader?**  
-Join the [Discord](https://discord.com/invite/pw8BsjsXfK) to request versions or report bugs.
+**Q: Can you port this to another Minecraft version or modloader?**  
+A: Join the [Discord](https://discord.com/invite/pw8BsjsXfK) to request versions or report bugs.
 
-**Can I use this in my modpack?**  
-Yes, feel free to include it in any modpack.
+**Q: Can I use this in my modpack?**  
+A: Yes, feel free to include it in any modpack.
