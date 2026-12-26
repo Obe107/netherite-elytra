@@ -2,6 +2,24 @@ plugins {
     id 'multiloader-loader'
     id 'fabric-loom'
 }
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = uri('https://api.modrinth.com/maven')
+            }
+        }
+        filter {
+            includeGroup('maven.modrinth')
+        }
+    }
+    maven {
+        name = 'Ladysnake'
+        url = uri('https://maven.ladysnake.org/releases')
+    }
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
     mappings loom.layered {
@@ -10,6 +28,9 @@ dependencies {
     }
     modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    modCompileOnly "maven.modrinth:trinkets-canary:3.11.1-1.21.11"
+    modCompileOnly "org.ladysnake.cardinal-components-api:cardinal-components-base:7.3.0"
+    modCompileOnly "org.ladysnake.cardinal-components-api:cardinal-components-entity:7.3.0"
 }
 
 loom {
