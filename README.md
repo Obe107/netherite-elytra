@@ -12,7 +12,7 @@
 ### New Items
 **Netherite Plated Elytra**
 - Won't burn in fire or lava
-- Provides +4 Armor
+- Provides +4 Armor (configurable)
 - Double durability (864)
 - Repaired with Phantom Membranes
 
@@ -26,7 +26,15 @@
 **Heavy Metal Wings**
 - Obtain a Netherite Plated Elytra
 
+### Configuration
+`config/netherite_plated_elytra.json`
+- Customize the armor value (default: `4.0`)
+- Toggle Elytra Trims compatibility
+- Toggle Curios / Trinkets compatibility
+
 ## Compatibility
+- [Curios API](https://modrinth.com/mod/curios) by [TheIllusiveC4](https://modrinth.com/user/TheIllusiveC4)
+- [Trinkets](https://modrinth.com/mod/trinkets) by [Emi](https://modrinth.com/user/Emi) / [Trinkets Updated](https://modrinth.com/mod/trinkets-updated) by [Patbox](https://modrinth.com/user/Patbox)
 - [Elytra Trims](https://modrinth.com/mod/elytra-trims) by [KikuGie](https://modrinth.com/user/KikuGie)
 - [Elytra Physics](https://modrinth.com/mod/elytra-physics) by [OhHeyItsJosh](https://modrinth.com/user/OhHeyItsJosh)
 
