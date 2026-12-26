@@ -18,6 +18,7 @@ import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.item.equipment.Equippable;
 import net.obe107.netherite_plated_elytra.Constants;
+import net.obe107.netherite_plated_elytra.config.ModConfig;
 
 public final class NetheriteElytraProperties {
     public static final String ITEM_NAME = "netherite_elytra";
@@ -30,7 +31,7 @@ public final class NetheriteElytraProperties {
     }
 
     public static Item.Properties apply(Item.Properties properties) {
-        return properties
+        Item.Properties configured = properties
                 .durability(864)
                 .stacksTo(1)
                 .rarity(Rarity.EPIC)
@@ -42,12 +43,18 @@ public final class NetheriteElytraProperties {
                                 .setDamageOnHurt(false)
                                 .setAsset(EQUIPMENT_ASSET_KEY)
                                 .build())
-                .repairable(Items.PHANTOM_MEMBRANE)
-                .component(DataComponents.ATTRIBUTE_MODIFIERS,
-                        ItemAttributeModifiers.builder()
-                                .add(Attributes.ARMOR,
-                                        new AttributeModifier(ARMOR_MODIFIER_ID, 4.0, AttributeModifier.Operation.ADD_VALUE),
-                                        EquipmentSlotGroup.CHEST)
-                                .build());
+                .repairable(Items.PHANTOM_MEMBRANE);
+
+        double armor = ModConfig.get().armor;
+        if (armor > 0.0) {
+            configured.component(DataComponents.ATTRIBUTE_MODIFIERS,
+                    ItemAttributeModifiers.builder()
+                            .add(Attributes.ARMOR,
+                                    new AttributeModifier(ARMOR_MODIFIER_ID, armor, AttributeModifier.Operation.ADD_VALUE),
+                                    EquipmentSlotGroup.CHEST)
+                            .build());
+        }
+
+        return configured;
     }
 }
