@@ -27,14 +27,22 @@ public class NetheritePlatedElytra implements ModInitializer {
         }
 
         if (config.enableCuriosTrinketsCompat && FabricLoader.getInstance().isModLoaded("trinkets")) {
-            FabricLoader.getInstance().getModContainer(Constants.MOD_ID).ifPresent(modContainer ->
+            FabricLoader.getInstance().getModContainer(Constants.MOD_ID).ifPresent(modContainer -> {
+                ResourceLoader.registerBuiltinPack(
+                        Constants.id("trinkets_compat"),
+                        modContainer,
+                        Component.literal("Netherite Plated Elytra - Trinkets Compat"),
+                        PackActivationType.ALWAYS_ENABLED
+                );
+                if (config.enableVanillaElytraCuriosTrinkets) {
                     ResourceLoader.registerBuiltinPack(
-                            Constants.id("trinkets_compat"),
+                            Constants.id("trinkets_vanilla_elytra"),
                             modContainer,
-                            Component.literal("Netherite Plated Elytra - Trinkets Compat"),
+                            Component.literal("Netherite Plated Elytra - Vanilla Elytra Trinkets Compat"),
                             PackActivationType.ALWAYS_ENABLED
-                    )
-            );
+                    );
+                }
+            });
             TrinketsCompat.init();
         }
     }

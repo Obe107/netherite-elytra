@@ -9,7 +9,9 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.obe107.netherite_plated_elytra.client.AccessoryWingsRenderer;
+import net.obe107.netherite_plated_elytra.config.ModConfig;
 import net.obe107.netherite_plated_elytra.item.ModItems;
 
 public final class TrinketsClientCompat {
@@ -18,6 +20,9 @@ public final class TrinketsClientCompat {
 
     public static void init() {
         TrinketRendererRegistry.registerRenderer(ModItems.NETHERITE_ELYTRA, NetheriteElytraTrinketRenderer::new);
+        if (ModConfig.get().enableVanillaElytraCuriosTrinkets) {
+            TrinketRendererRegistry.registerRenderer(Items.ELYTRA, NetheriteElytraTrinketRenderer::new);
+        }
     }
 
     private static final class NetheriteElytraTrinketRenderer implements TrinketRenderer {
