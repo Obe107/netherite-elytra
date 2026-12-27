@@ -36,7 +36,7 @@ public class NetheritePlatedElytraItem extends ElytraItem {
 
     public static Item.Properties createProperties() {
         return new Item.Properties()
-                .durability(864)
+                .durability(ModConfig.get().durability)
                 .fireResistant()
                 .rarity(Rarity.EPIC);
     }

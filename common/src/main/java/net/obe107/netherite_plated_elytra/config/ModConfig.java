@@ -19,10 +19,13 @@ public final class ModConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final String FILE_NAME = Constants.MOD_ID + ".json";
     private static final double DEFAULT_ARMOR = 4.0;
+    private static final int DEFAULT_DURABILITY = 864;
+    private static final int MIN_DURABILITY = 2;
 
     private static volatile ModConfig instance = new ModConfig();
 
     public double armor = DEFAULT_ARMOR;
+    public int durability = DEFAULT_DURABILITY;
     public boolean enableCuriosTrinketsCompat = true;
     public boolean enableVanillaElytraCuriosTrinkets = false;
 
@@ -58,6 +61,27 @@ public final class ModConfig {
                     needsSave = true;
                 } else {
                     config.armor = parsedArmor;
+                }
+            } else {
+                needsSave = true;
+            }
+
+            if (obj.has("durability") && obj.get("durability").isJsonPrimitive() && obj.get("durability").getAsJsonPrimitive().isNumber()) {
+                double parsedDurability = obj.get("durability").getAsDouble();
+                if (!Double.isFinite(parsedDurability) || parsedDurability < MIN_DURABILITY) {
+                    Constants.LOG.warn("Invalid durability value {} in {}; clamping to {}.", parsedDurability, configFile, MIN_DURABILITY);
+                    config.durability = MIN_DURABILITY;
+                    needsSave = true;
+                } else if (parsedDurability > Integer.MAX_VALUE) {
+                    Constants.LOG.warn("Invalid durability value {} in {}; clamping to {}.", parsedDurability, configFile, Integer.MAX_VALUE);
+                    config.durability = Integer.MAX_VALUE;
+                    needsSave = true;
+                } else {
+                    int intDurability = (int) parsedDurability;
+                    config.durability = intDurability;
+                    if (parsedDurability != intDurability) {
+                        needsSave = true;
+                    }
                 }
             } else {
                 needsSave = true;
