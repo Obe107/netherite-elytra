@@ -29,7 +29,6 @@
 ### Configuration
 `config/netherite_plated_elytra.json`
 - Customize the armor value (default: `4.0`)
-- Toggle Elytra Trims compatibility
 - Toggle Curios / Trinkets compatibility
 - Toggle Curios / Trinkets slot support for the vanilla Elytra (disabled by default)
 
