@@ -32,7 +32,7 @@ public final class NetheriteElytraProperties {
 
     public static Item.Properties apply(Item.Properties properties) {
         Item.Properties configured = properties
-                .durability(864)
+                .durability(ModConfig.get().durability)
                 .stacksTo(1)
                 .rarity(Rarity.EPIC)
                 .fireResistant()
