@@ -33,10 +33,12 @@
 - Toggle Curios / Trinkets compatibility
 
 ## Compatibility
-- [Curios API](https://modrinth.com/mod/curios) by [TheIllusiveC4](https://modrinth.com/user/TheIllusiveC4)
-- [Trinkets](https://modrinth.com/mod/trinkets) by [Emi](https://modrinth.com/user/Emi) / [Trinkets Updated](https://modrinth.com/mod/trinkets-updated) by [Patbox](https://modrinth.com/user/Patbox)
-- [Elytra Trims](https://modrinth.com/mod/elytra-trims) by [KikuGie](https://modrinth.com/user/KikuGie)
-- [Elytra Physics](https://modrinth.com/mod/elytra-physics) by [OhHeyItsJosh](https://modrinth.com/user/OhHeyItsJosh)
+- [Curios API](https://modrinth.com/mod/curios) by [TheIllusiveC4](https://modrinth.com/user/TheIllusiveC4) — Forge / NeoForge (1.20.1, 1.21.1, 1.21.11, 26.1.2–26.4.1)
+- [Trinkets](https://modrinth.com/mod/trinkets) by [Emi](https://modrinth.com/user/Emi) — Fabric (1.20.1, 1.21.1)
+- [Trinkets Canary](https://modrinth.com/mod/trinkets-canary) by [Ryhon](https://modrinth.com/user/Ryhon) — Fabric (1.21.11)
+- [Trinkets Updated](https://modrinth.com/mod/trinkets-updated) by [Patbox](https://modrinth.com/user/Patbox) — Fabric (1.21.11, 26.1.2–26.4.1)
+- [Elytra Trims](https://modrinth.com/mod/elytra-trims) by [KikuGie](https://modrinth.com/user/KikuGie) — All loaders (1.20.1, 1.21.1, 1.21.11, 26.1.2–26.4.1)
+- [Elytra Physics](https://modrinth.com/mod/elytra-physics) by [OhHeyItsJosh](https://modrinth.com/user/OhHeyItsJosh) — All loaders (1.20.1, 1.21.1, 1.21.11, 26.1.2–26.4.1)
 
 ## FAQ
 
