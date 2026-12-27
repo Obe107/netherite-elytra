@@ -70,6 +70,16 @@ public class NetheritePlatedElytra {
                     true,
                     Pack.Position.TOP
             );
+            if (config.enableVanillaElytraCuriosTrinkets) {
+                event.addPackFinders(
+                        Constants.id("curios_vanilla_elytra"),
+                        PackType.SERVER_DATA,
+                        Component.literal("Netherite Plated Elytra - Vanilla Elytra Curios Compat"),
+                        PackSource.BUILT_IN,
+                        true,
+                        Pack.Position.TOP
+                );
+            }
         }
     }
 }

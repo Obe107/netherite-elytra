@@ -25,6 +25,7 @@ public final class ModConfig {
     public double armor = DEFAULT_ARMOR;
     public boolean enableElytraTrimsCompat = true;
     public boolean enableCuriosTrinketsCompat = true;
+    public boolean enableVanillaElytraCuriosTrinkets = false;
 
     public static ModConfig get() {
         return instance;
@@ -71,6 +72,12 @@ public final class ModConfig {
 
             if (obj.has("enableCuriosTrinketsCompat") && obj.get("enableCuriosTrinketsCompat").isJsonPrimitive() && obj.get("enableCuriosTrinketsCompat").getAsJsonPrimitive().isBoolean()) {
                 config.enableCuriosTrinketsCompat = obj.get("enableCuriosTrinketsCompat").getAsBoolean();
+            } else {
+                needsSave = true;
+            }
+
+            if (obj.has("enableVanillaElytraCuriosTrinkets") && obj.get("enableVanillaElytraCuriosTrinkets").isJsonPrimitive() && obj.get("enableVanillaElytraCuriosTrinkets").getAsJsonPrimitive().isBoolean()) {
+                config.enableVanillaElytraCuriosTrinkets = obj.get("enableVanillaElytraCuriosTrinkets").getAsBoolean();
             } else {
                 needsSave = true;
             }
