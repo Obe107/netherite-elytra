@@ -2,7 +2,7 @@
 
 # Netherite Plated Elytra
 
-Upgrades the vanilla Elytra with Netherite plating for fire immunity, +4 armor, and double durability.
+Adds a new Netherite Plated Elytra item that upgrades the vanilla Elytra with fire immunity, +4 armor, and double durability.
 
 <a href="https://modrinth.com/mod/netherite-plated-elytra"><img src="https://img.shields.io/badge/Modrinth-1bd96a?style=for-the-badge&logo=modrinth&logoColor=white" alt="Modrinth"></a>
 <a href="https://www.curseforge.com/minecraft/mc-mods/netherite-plated-elytra"><img src="https://img.shields.io/badge/CurseForge-f16436?style=for-the-badge&logo=curseforge&logoColor=white" alt="CurseForge"></a>
@@ -17,7 +17,7 @@ Upgrades the vanilla Elytra with Netherite plating for fire immunity, +4 armor, 
 **Netherite Plated Elytra**
 - Won't burn in fire or lava
 - Provides +4 Armor (configurable)
-- Double durability (864)
+- Double durability (864, configurable)
 - Repaired with Phantom Membranes
 
 ### New Recipes
@@ -31,18 +31,18 @@ Upgrades the vanilla Elytra with Netherite plating for fire immunity, +4 armor, 
 - Obtain a Netherite Plated Elytra
 
 ### Configuration
-`config/netherite_plated_elytra.json`
 - Customize the armor value (default: `4.0`)
+- Customize the durability (default: `864`)
 - Toggle Curios / Trinkets compatibility
 - Toggle Curios / Trinkets slot support for the vanilla Elytra (disabled by default)
 
 ## Compatibility
-- [Curios API](https://modrinth.com/mod/curios) by [TheIllusiveC4](https://modrinth.com/user/TheIllusiveC4) — Forge / NeoForge (1.20.1, 1.21.1, 1.21.11, 26.1.2–26.4.1)
-- [Trinkets](https://modrinth.com/mod/trinkets) by [Emi](https://modrinth.com/user/Emi) — Fabric (1.20.1, 1.21.1)
-- [Trinkets Canary](https://modrinth.com/mod/trinkets-canary) by [Ryhon](https://modrinth.com/user/Ryhon) — Fabric (1.21.11)
-- [Trinkets Updated](https://modrinth.com/mod/trinkets-updated) by [Patbox](https://modrinth.com/user/Patbox) — Fabric (1.21.11, 26.1.2–26.4.1)
-- [Elytra Trims](https://modrinth.com/mod/elytra-trims) by [KikuGie](https://modrinth.com/user/KikuGie) — All loaders (1.20.1, 1.21.1, 1.21.11, 26.1.2–26.4.1)
-- [Elytra Physics](https://modrinth.com/mod/elytra-physics) by [OhHeyItsJosh](https://modrinth.com/user/OhHeyItsJosh) — All loaders (1.20.1, 1.21.1, 1.21.11, 26.1.2–26.4.1)
+- [Curios API](https://modrinth.com/mod/curios) by [TheIllusiveC4](https://modrinth.com/user/TheIllusiveC4): Forge / NeoForge (1.20.1, 1.21.1, 1.21.11, 26.1.2–26.4.1)
+- [Trinkets](https://modrinth.com/mod/trinkets) by [Emi](https://modrinth.com/user/Emi): Fabric (1.20.1, 1.21.1)
+- [Trinkets Canary](https://modrinth.com/mod/trinkets-canary) by [Ryhon](https://modrinth.com/user/Ryhon): Fabric (1.21.11)
+- [Trinkets Updated](https://modrinth.com/mod/trinkets-updated) by [Patbox](https://modrinth.com/user/Patbox): Fabric (1.21.11, 26.1.2–26.4.1)
+- [Elytra Trims](https://modrinth.com/mod/elytra-trims) by [KikuGie](https://modrinth.com/user/KikuGie): All loaders (1.20.1, 1.21.1, 1.21.11, 26.1.2–26.4.1)
+- [Elytra Physics](https://modrinth.com/mod/elytra-physics) by [OhHeyItsJosh](https://modrinth.com/user/OhHeyItsJosh): All loaders (1.20.1, 1.21.1, 1.21.11, 26.1.2–26.4.1)
 
 ## FAQ
 
