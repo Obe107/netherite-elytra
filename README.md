@@ -1,11 +1,15 @@
-<h1 style="text-align:center;">Netherite Plated Elytra</h1>
+<div align="center" style="text-align:center;">
 
-<p style="text-align:center;">Upgrades the vanilla Elytra with Netherite plating for fire immunity, +4 armor, and double durability.</p>
+# Netherite Plated Elytra
 
-<p style="text-align:center;">[![Modrinth](https://img.shields.io/badge/Modrinth-1bd96a?style=for-the-badge&logo=modrinth&logoColor=white)](https://modrinth.com/mod/netherite-plated-elytra)
-[![CurseForge](https://img.shields.io/badge/CurseForge-f16436?style=for-the-badge&logo=curseforge&logoColor=white)](https://www.curseforge.com/minecraft/mc-mods/netherite-plated-elytra)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Obe107/netherite-elytra)
-[![Discord](https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/invite/pw8BsjsXfK)</p>
+Upgrades the vanilla Elytra with Netherite plating for fire immunity, +4 armor, and double durability.
+
+<a href="https://modrinth.com/mod/netherite-plated-elytra"><img src="https://img.shields.io/badge/Modrinth-1bd96a?style=for-the-badge&logo=modrinth&logoColor=white" alt="Modrinth"></a>
+<a href="https://www.curseforge.com/minecraft/mc-mods/netherite-plated-elytra"><img src="https://img.shields.io/badge/CurseForge-f16436?style=for-the-badge&logo=curseforge&logoColor=white" alt="CurseForge"></a>
+<a href="https://github.com/Obe107/netherite-elytra"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
+<a href="https://discord.com/invite/pw8BsjsXfK"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
+
+</div>
 
 ## Features
 
