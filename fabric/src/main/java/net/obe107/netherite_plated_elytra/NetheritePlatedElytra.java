@@ -14,7 +14,7 @@ public class NetheritePlatedElytra implements ModInitializer {
         ModConfig config = ModConfig.load(FabricLoader.getInstance().getConfigDir());
         ModItems.register();
 
-        if (config.enableElytraTrimsCompat && FabricLoader.getInstance().isModLoaded("elytratrims")) {
+        if (FabricLoader.getInstance().isModLoaded("elytratrims")) {
             FabricLoader.getInstance().getModContainer(Constants.MOD_ID).ifPresent(modContainer ->
                     ResourceManagerHelper.registerBuiltinResourcePack(
                             Constants.id("elytratrims_compat"),
