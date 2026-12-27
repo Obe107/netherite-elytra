@@ -13,6 +13,7 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.obe107.netherite_plated_elytra.config.ModConfig;
 import net.obe107.netherite_plated_elytra.item.ModItems;
 
@@ -45,6 +46,15 @@ public final class TrinketsCompat {
             }
         });
 
+        if (ModConfig.get().enableVanillaElytraCuriosTrinkets) {
+            TrinketCallback.setCallback(Items.ELYTRA, new TrinketCallback() {
+                @Override
+                public Holder<SoundEvent> getEquipSound(ItemStack stack, TrinketSlotAccess slot, LivingEntity entity) {
+                    return SoundEvents.ARMOR_EQUIP_ELYTRA;
+                }
+            });
+        }
+
         AccessoryElytraCompat.register(
                 entity -> findUsableTrinket(entity).isPresent(),
                 entity -> findUsableTrinket(entity).map(slot -> {
@@ -59,7 +69,12 @@ public final class TrinketsCompat {
         if (attachment == null) {
             return Optional.empty();
         }
-        return attachment.findFirst(stack -> stack.is(ModItems.NETHERITE_ELYTRA) && !stack.nextDamageWillBreak())
+        return attachment.findFirst(stack -> isSupportedAccessoryElytra(stack) && !stack.nextDamageWillBreak())
                 .filter(TrinketSlotAccess::canApplyEffects);
+    }
+
+    private static boolean isSupportedAccessoryElytra(ItemStack stack) {
+        return stack.is(ModItems.NETHERITE_ELYTRA)
+                || (ModConfig.get().enableVanillaElytraCuriosTrinkets && stack.is(Items.ELYTRA));
     }
 }
