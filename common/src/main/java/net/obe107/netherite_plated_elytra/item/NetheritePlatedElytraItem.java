@@ -22,7 +22,7 @@ public class NetheritePlatedElytraItem extends ElytraItem {
 
     public static Item.Properties createProperties() {
         Item.Properties properties = new Item.Properties()
-                .durability(864)
+                .durability(ModConfig.get().durability)
                 .stacksTo(1)
                 .fireResistant()
                 .rarity(Rarity.EPIC);
