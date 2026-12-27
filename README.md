@@ -31,6 +31,7 @@
 - Customize the armor value (default: `4.0`)
 - Toggle Elytra Trims compatibility
 - Toggle Curios / Trinkets compatibility
+- Toggle Curios / Trinkets slot support for the vanilla Elytra (disabled by default)
 
 ## Compatibility
 - [Curios API](https://modrinth.com/mod/curios) by [TheIllusiveC4](https://modrinth.com/user/TheIllusiveC4) — Forge / NeoForge (1.20.1, 1.21.1, 1.21.11, 26.1.2–26.4.1)
