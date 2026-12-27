@@ -9,6 +9,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ElytraItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.obe107.netherite_plated_elytra.config.ModConfig;
 import net.obe107.netherite_plated_elytra.item.ModItems;
@@ -47,6 +48,15 @@ public final class CuriosCompat {
             }
         });
 
+        if (ModConfig.get().enableVanillaElytraCuriosTrinkets) {
+            CuriosApi.registerCurio(Items.ELYTRA, new ICurioItem() {
+                @Override
+                public ICurio.SoundInfo getEquipSound(SlotContext slotContext, ItemStack stack) {
+                    return new ICurio.SoundInfo(SoundEvents.ARMOR_EQUIP_ELYTRA, 1.0F, 1.0F);
+                }
+            });
+        }
+
         AccessoryElytraCompat.register(
                 entity -> findUsableCurio(entity).isPresent(),
                 entity -> findUsableCurio(entity).map(slotResult -> {
@@ -72,7 +82,12 @@ public final class CuriosCompat {
         return CuriosApi.getCuriosInventory(entity)
                 .resolve()
                 .flatMap(inventory -> inventory.findFirstCurio(
-                        stack -> stack.is(ModItems.NETHERITE_ELYTRA.get()) && ElytraItem.isFlyEnabled(stack)
+                        stack -> isSupportedAccessoryElytra(stack) && ElytraItem.isFlyEnabled(stack)
                 ));
+    }
+
+    private static boolean isSupportedAccessoryElytra(ItemStack stack) {
+        return stack.is(ModItems.NETHERITE_ELYTRA.get())
+                || (ModConfig.get().enableVanillaElytraCuriosTrinkets && stack.is(Items.ELYTRA));
     }
 }

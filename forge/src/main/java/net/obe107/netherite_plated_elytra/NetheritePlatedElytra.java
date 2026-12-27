@@ -62,6 +62,9 @@ public class NetheritePlatedElytra {
                 && config.enableCuriosTrinketsCompat
                 && ModList.get().isLoaded("curios")) {
             addBuiltinPack(event, "curios_compat", "Netherite Plated Elytra - Curios Compat", PackType.SERVER_DATA);
+            if (config.enableVanillaElytraCuriosTrinkets) {
+                addBuiltinPack(event, "curios_vanilla_elytra", "Netherite Plated Elytra - Vanilla Elytra Curios Compat", PackType.SERVER_DATA);
+            }
         }
     }
 

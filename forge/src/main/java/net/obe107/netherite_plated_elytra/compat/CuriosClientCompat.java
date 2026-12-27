@@ -10,7 +10,9 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.obe107.netherite_plated_elytra.client.NetheritePlatedElytraLayer;
+import net.obe107.netherite_plated_elytra.config.ModConfig;
 import net.obe107.netherite_plated_elytra.item.ModItems;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
@@ -22,6 +24,9 @@ public final class CuriosClientCompat {
 
     public static void init() {
         CuriosRendererRegistry.register(ModItems.NETHERITE_ELYTRA.get(), NetheriteElytraCurioRenderer::new);
+        if (ModConfig.get().enableVanillaElytraCuriosTrinkets) {
+            CuriosRendererRegistry.register(Items.ELYTRA, NetheriteElytraCurioRenderer::new);
+        }
     }
 
     private static final class NetheriteElytraCurioRenderer implements ICurioRenderer {

@@ -14,6 +14,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ElytraItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.obe107.netherite_plated_elytra.config.ModConfig;
 import net.obe107.netherite_plated_elytra.item.ModItems;
@@ -44,6 +45,11 @@ public final class TrinketsCompat {
             }
         });
 
+        if (ModConfig.get().enableVanillaElytraCuriosTrinkets) {
+            TrinketsApi.registerTrinket(Items.ELYTRA, new Trinket() {
+            });
+        }
+
         EntityElytraEvents.CUSTOM.register((entity, tickElytra) -> {
             ItemStack chest = entity.getItemBySlot(EquipmentSlot.CHEST);
             if (chest.getItem() instanceof ElytraItem && ElytraItem.isFlyEnabled(chest)) {
@@ -71,7 +77,12 @@ public final class TrinketsCompat {
     private static Optional<Tuple<SlotReference, ItemStack>> findUsableTrinket(LivingEntity entity) {
         return TrinketsApi.getTrinketComponent(entity)
                 .flatMap(component -> component.getEquipped(
-                        stack -> stack.is(ModItems.NETHERITE_ELYTRA) && ElytraItem.isFlyEnabled(stack)
+                        stack -> isSupportedAccessoryElytra(stack) && ElytraItem.isFlyEnabled(stack)
                 ).stream().findFirst());
+    }
+
+    private static boolean isSupportedAccessoryElytra(ItemStack stack) {
+        return stack.is(ModItems.NETHERITE_ELYTRA)
+                || (ModConfig.get().enableVanillaElytraCuriosTrinkets && stack.is(Items.ELYTRA));
     }
 }
