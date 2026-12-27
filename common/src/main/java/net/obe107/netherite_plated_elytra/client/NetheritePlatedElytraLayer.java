@@ -6,15 +6,18 @@ import net.minecraft.client.model.ElytraModel;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.PlayerModelPart;
 import net.minecraft.world.item.ElytraItem;
 import net.minecraft.world.item.ItemStack;
 import net.obe107.netherite_plated_elytra.Constants;
@@ -25,6 +28,7 @@ import java.lang.reflect.Method;
 
 public class NetheritePlatedElytraLayer<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
     private static final ResourceLocation WINGS_LOCATION = Constants.id("textures/entity/equipment/wings/netherite_elytra.png");
+    private static final ResourceLocation VANILLA_WINGS_LOCATION = ResourceLocation.withDefaultNamespace("textures/entity/elytra.png");
 
     private static Method renderFeatures11 = null;
     private static Method renderFeatures10 = null;
@@ -64,7 +68,7 @@ public class NetheritePlatedElytraLayer<T extends LivingEntity, M extends Entity
         }
 
         renderWings(this.elytraModel, this.getParentModel(), poseStack, buffer, packedLight, livingEntity, itemStack,
-                limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+                WINGS_LOCATION, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
     }
 
     public static <T extends LivingEntity> void renderAccessoryWings(
@@ -84,8 +88,24 @@ public class NetheritePlatedElytraLayer<T extends LivingEntity, M extends Entity
         if (livingEntity.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof ElytraItem) {
             return;
         }
+        ResourceLocation texture = itemStack.getItem() instanceof NetheritePlatedElytraItem
+                ? WINGS_LOCATION
+                : getVanillaElytraTexture(livingEntity);
         renderWings(elytraModel, parentModel, poseStack, buffer, packedLight, livingEntity, itemStack,
-                limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+                texture, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+    }
+
+    private static ResourceLocation getVanillaElytraTexture(LivingEntity livingEntity) {
+        if (livingEntity instanceof AbstractClientPlayer player) {
+            PlayerSkin skin = player.getSkin();
+            if (skin.elytraTexture() != null) {
+                return skin.elytraTexture();
+            }
+            if (skin.capeTexture() != null && player.isModelPartShown(PlayerModelPart.CAPE)) {
+                return skin.capeTexture();
+            }
+        }
+        return VANILLA_WINGS_LOCATION;
     }
 
     private static <T extends LivingEntity> void renderWings(
@@ -96,6 +116,7 @@ public class NetheritePlatedElytraLayer<T extends LivingEntity, M extends Entity
             int packedLight,
             T livingEntity,
             ItemStack itemStack,
+            ResourceLocation wingsLocation,
             float limbSwing,
             float limbSwingAmount,
             float ageInTicks,
@@ -109,11 +130,11 @@ public class NetheritePlatedElytraLayer<T extends LivingEntity, M extends Entity
 
         if (shouldRenderBaseLayer(itemStack)) {
             VertexConsumer vertexConsumer = ItemRenderer.getArmorFoilBuffer(
-                    buffer, RenderType.armorCutoutNoCull(WINGS_LOCATION), itemStack.hasFoil());
+                    buffer, RenderType.armorCutoutNoCull(wingsLocation), itemStack.hasFoil());
             elytraModel.renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY);
         }
 
-        renderElytraTrimsFeatures(elytraModel, poseStack, buffer, livingEntity, itemStack, packedLight);
+        renderElytraTrimsFeatures(elytraModel, poseStack, buffer, livingEntity, itemStack, wingsLocation, packedLight);
         poseStack.popPose();
     }
 
@@ -134,6 +155,7 @@ public class NetheritePlatedElytraLayer<T extends LivingEntity, M extends Entity
             MultiBufferSource buffer,
             T entity,
             ItemStack stack,
+            ResourceLocation wingsLocation,
             int packedLight
     ) {
         if (!ModConfig.get().enableElytraTrimsCompat) {
@@ -141,7 +163,7 @@ public class NetheritePlatedElytraLayer<T extends LivingEntity, M extends Entity
         }
         try {
             if (renderFeatures11 != null) {
-                renderFeatures11.invoke(null, elytraModel, poseStack, buffer, entity, stack, WINGS_LOCATION, packedLight, 1.0F, 1.0F, 1.0F, 1.0F);
+                renderFeatures11.invoke(null, elytraModel, poseStack, buffer, entity, stack, wingsLocation, packedLight, 1.0F, 1.0F, 1.0F, 1.0F);
             } else if (renderFeatures10 != null) {
                 renderFeatures10.invoke(null, elytraModel, poseStack, buffer, entity, stack, packedLight, 1.0F, 1.0F, 1.0F, 1.0F);
             }

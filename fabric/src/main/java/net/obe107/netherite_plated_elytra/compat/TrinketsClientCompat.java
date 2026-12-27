@@ -12,7 +12,9 @@ import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.obe107.netherite_plated_elytra.client.NetheritePlatedElytraLayer;
+import net.obe107.netherite_plated_elytra.config.ModConfig;
 import net.obe107.netherite_plated_elytra.item.ModItems;
 
 public final class TrinketsClientCompat {
@@ -20,7 +22,11 @@ public final class TrinketsClientCompat {
     }
 
     public static void init() {
-        TrinketRendererRegistry.registerRenderer(ModItems.NETHERITE_ELYTRA, new NetheriteElytraTrinketRenderer());
+        NetheriteElytraTrinketRenderer renderer = new NetheriteElytraTrinketRenderer();
+        TrinketRendererRegistry.registerRenderer(ModItems.NETHERITE_ELYTRA, renderer);
+        if (ModConfig.get().enableVanillaElytraCuriosTrinkets) {
+            TrinketRendererRegistry.registerRenderer(Items.ELYTRA, renderer);
+        }
     }
 
     private static final class NetheriteElytraTrinketRenderer implements TrinketRenderer {
