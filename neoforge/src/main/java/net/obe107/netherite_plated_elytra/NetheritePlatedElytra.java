@@ -50,7 +50,7 @@ public class NetheritePlatedElytra {
         }
 
         ModConfig config = ModConfig.get();
-        if (config.enableElytraTrimsCompat && ModList.get().isLoaded("elytratrims")) {
+        if (ModList.get().isLoaded("elytratrims")) {
             event.addPackFinders(
                     Constants.id("elytratrims_compat"),
                     PackType.SERVER_DATA,
