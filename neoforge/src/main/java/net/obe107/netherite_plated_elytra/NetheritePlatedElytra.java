@@ -47,7 +47,6 @@ public class NetheritePlatedElytra {
     private void addFeaturePacks(AddPackFindersEvent event) {
         ModConfig config = ModConfig.get();
         if (event.getPackType() == PackType.CLIENT_RESOURCES
-                && config.enableElytraTrimsCompat
                 && ModList.get().isLoaded("elytratrims")) {
             event.addPackFinders(
                     Constants.id("elytratrims_compat"),

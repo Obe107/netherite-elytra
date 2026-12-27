@@ -21,7 +21,6 @@ import net.minecraft.world.entity.player.PlayerModelPart;
 import net.minecraft.world.item.ElytraItem;
 import net.minecraft.world.item.ItemStack;
 import net.obe107.netherite_plated_elytra.Constants;
-import net.obe107.netherite_plated_elytra.config.ModConfig;
 import net.obe107.netherite_plated_elytra.item.NetheritePlatedElytraItem;
 
 import java.lang.reflect.Method;
@@ -139,7 +138,7 @@ public class NetheritePlatedElytraLayer<T extends LivingEntity, M extends Entity
     }
 
     private static boolean shouldRenderBaseLayer(ItemStack stack) {
-        if (!ModConfig.get().enableElytraTrimsCompat || shouldRenderBase == null) {
+        if (shouldRenderBase == null) {
             return true;
         }
         try {
@@ -158,9 +157,6 @@ public class NetheritePlatedElytraLayer<T extends LivingEntity, M extends Entity
             ResourceLocation wingsLocation,
             int packedLight
     ) {
-        if (!ModConfig.get().enableElytraTrimsCompat) {
-            return;
-        }
         try {
             if (renderFeatures11 != null) {
                 renderFeatures11.invoke(null, elytraModel, poseStack, buffer, entity, stack, wingsLocation, packedLight, 1.0F, 1.0F, 1.0F, 1.0F);
